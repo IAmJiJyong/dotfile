@@ -1,0 +1,19 @@
+{{- $profiles := list "personal" "work" -}}
+{{- $devices := list "desktop" "laptop" "server" -}}
+{{- $wms := list "niri" "none" -}}
+
+{{- $profile := promptChoiceOnce . "profile" "Profile" $profiles -}}
+{{- $device := promptChoiceOnce . "device" "Device type" $devices -}}
+
+{{- $wm := "none" -}}
+{{- if and (eq .chezmoi.os "linux") (ne $device "server") -}}
+    {{- $wm = promptChoiceOnce . "wm" "Window Manager" $wms -}}
+{{- end -}}
+
+[data]
+    profile = {{ $profile | quote }}
+    device = {{ $device | quote }}
+    wm = {{ $wm | quote }}
+
+[edit]
+    command = "nvim"

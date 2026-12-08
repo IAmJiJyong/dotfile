@@ -1,0 +1,7 @@
+[Unit]
+Description=Reload swaync css
+
+[Service]
+Type=oneshot
+ExecStart=swaync-client -rs
+# ExecStart=notify-send "Reloaded Swaync css" -i "/usr/share/icons/breeze-dark/apps/48/wayland.svg"

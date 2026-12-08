@@ -1,0 +1,7 @@
+[Unit]
+Description=Watch swaync for changes
+StartLimitIntervalSec=0
+
+[Path]
+PathChanged=%h/.config/swaync/color-wallust.css
+Unit=reload-swaync.service

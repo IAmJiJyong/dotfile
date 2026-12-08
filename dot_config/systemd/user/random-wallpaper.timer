@@ -1,0 +1,10 @@
+[Unit]
+Description=Automatically change wallpaper every 15 minutes
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=30min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,13 @@
+output "Ancor Communications Inc VP279 G9LMRS026170" {
+    mode "1920x1080@60.000"
+    position x=0 y=0
+}
+output "Acer Technologies V223HQL LKJ0C00580Y1" {
+    mode "1920x1080@60.000"
+    position x=1920 y=0
+}
+
+output "PNP(BNQ) BenQ PJ 0x0000057F" {
+    mode "1920x1080@60.000"
+    position x=1920 y=0
+}

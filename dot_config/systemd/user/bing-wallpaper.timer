@@ -1,0 +1,12 @@
+[Unit]
+Description=Download Bing Wallpaper Daily
+PartOf=niri.service
+After=niri.service
+
+[Timer]
+OnCalendar=*-*-* 08:00:00
+OnActiveSec=30s
+Persistent=true
+
+[Install]
+WantedBy=niri.service

@@ -1,0 +1,101 @@
+workspace "browser"
+workspace "terminal"
+workspace "game"
+workspace "discord"
+workspace "file"
+workspace "video"
+window-rule {
+    // match app-id="com.mitchellh.ghostty"
+    match title="Yazi"
+    open-floating true
+    default-column-width {
+        proportion 0.8
+    }
+    default-window-height {
+        proportion 0.8
+    }
+}
+window-rule {
+    match app-id="com.mitchellh.ghostty"
+    exclude title="Yazi"
+    open-on-workspace "terminal"
+    open-floating false
+}
+window-rule {
+    match app-id="app.zen_browser.zen"
+    open-on-workspace "browser"
+}
+window-rule {
+    match app-id="firefox"
+    open-on-workspace "browser"
+}
+window-rule {
+    match app-id="discord"
+    open-on-workspace "discord"
+    open-maximized true
+}
+window-rule {
+    match app-id="mpv"
+    open-on-workspace "video"
+}
+// Window rules let you adjust behavior for individual windows.
+// Find more information on the wiki:
+// https://yalter.github.io/niri/Configuration:-Window-Rules
+// Work around WezTerm's initial configure bug
+// by setting an empty default-column-width.
+window-rule {
+    // This regular expression is intentionally made as specific as possible,
+    // since this is the default config, and we want no false positives.
+    // You can get away with just app-id="wezterm" if you want.
+    match app-id="^org\\.wezfurlong\\.wezterm$"
+    default-column-width {
+
+    }
+}
+window-rule {
+    match app-id="steam"
+    open-on-workspace "game"
+}
+window-rule {
+    match is-floating=true
+ // baba-is-float true
+}
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+window-rule {
+    match is-window-cast-target=true
+    focus-ring {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+    border {
+        inactive-color "#7d0d2d"
+    }
+    shadow {
+        color "#7d0d2d70"
+    }
+    tab-indicator {
+        active-color "#f38ba8"
+        inactive-color "#7d0d2d"
+    }
+}
+window-rule {
+    match app-id="org.kde.dolphin"
+    open-on-workspace "file"
+ // open-focused false
+}
+// window-rule {
+//     match is-focused=false
+//     opacity 0.8
+// }
+// Open the Firefox picture-in-picture player as floating by default.
+window-rule {
+    // This app-id regular expression will work for both:
+    // - host Firefox (app-id is "firefox")
+    // - Flatpak Firefox (app-id is "org.mozilla.firefox")
+    match app-id="firefox$" title="^Picture-in-Picture$"
+    open-floating true
+}
+

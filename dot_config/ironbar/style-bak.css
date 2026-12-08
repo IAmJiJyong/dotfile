@@ -1,0 +1,164 @@
+* {
+  border-radius: 0;
+  border: none;
+  background-color: transparent;
+  box-shadow: none;
+  font-family: "FiraCode Nerd Font";
+  font-size: 16px;
+}
+
+#cava {
+  padding-left: 1em;
+  padding-right: 1em;
+  border-radius: 1em;
+  color: @color4;
+}
+
+#bar {
+  margin-top: 5px;
+}
+
+popover {
+  margin-top: 5px;
+  border-radius: 5px;
+  color: @foreground;
+  background-color: @background;
+  /* border: 2px solid @cursor; */
+}
+
+button {
+  background: @background;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  color: @foreground;
+}
+
+button:hover,
+button:active {
+  background-color: @color9;
+}
+
+popover .popup {
+  background: transparent;
+  border: none;
+}
+
+.popup {
+  padding: 20px 20px 20px 20px;
+  border-radius: 5px;
+  color: @foreground;
+  background-color: rgba(26, 27, 38, 0.8);
+  /* border: 2px solid @cursor; */
+}
+
+.music {
+  /* border: 2px solid @cursor; */
+  margin-left: 1em;
+  margin-right: 1em;
+  padding-left: 1em;
+  padding-right: 1em;
+  border-radius: 1em;
+  color: {{ color12 | lighten(0.2) }};
+}
+
+#cava,
+.notifications,
+.volume,
+.battery,
+.music,
+.tray,
+.clock {
+  background-color: alpha(@background, 0.5);
+}
+
+.workspaces {
+  margin-left: 1em;
+  margin-right: 1em;
+  border-radius: 1em;
+  background-color: alpha(@background, 0.5);
+  background: alpha(@background, 0.5);
+}
+
+.workspaces .item + * {
+  margin: 0 0.5em;
+}
+
+.workspaces .item {
+  border-radius: 1em;
+  background: transparent;
+  color: @foreground;
+  margin: 0 0.5em;
+}
+
+.workspaces .item.focused {
+  margin: 0 0.5em;
+  color: @cursor;
+}
+
+.workspaces .item:hover {
+  /* border: 2px solid @cursor; */
+}
+
+.volume,
+.battery,
+.tray,
+.clock {
+  /* border-top: 2px solid @cursor; */
+  /* border-bottom: 2px solid @cursor; */
+}
+
+.volume {
+  color: @color15;
+}
+
+.popup-volume {
+  padding: 20px 20px 20px 20px;
+  border-radius: 5px;
+  color: @foreground;
+  background-color: rgba(26, 27, 38, 0.8);
+  /* border: 2px solid @cursor; */
+}
+
+.popup button,
+.calendar button {
+  background-color: @color3;
+  color: @foreground;
+}
+
+.calendar {
+  color: @foreground;
+}
+
+.popup slider {
+  background-color: @cursor;
+  border-radius: 50%;
+}
+
+.popup highlight {
+  background: linear-gradient(45deg, @color3 0%, @color4 50%, @color5 100%);
+}
+
+listview.view label {
+  color: @foreground;
+}
+
+.battery {
+  color: @color10;
+}
+
+.tray {
+  padding: 0 0.5em;
+  border-radius: 1em 0 0 1em;
+}
+
+.tray > * {
+  background: transparent;
+  color: @foreground;
+}
+
+.clock {
+  font-weight: bold;
+  margin-right: 1em;
+  border-radius: 0 1em 1em 0;
+  color: @color11;
+}

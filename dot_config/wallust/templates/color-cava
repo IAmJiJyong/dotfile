@@ -1,0 +1,17 @@
+[input]
+method = pipewire
+source = auto
+
+[color]
+background = 'default'
+
+gradient = 1
+
+gradient_color_1 = '{{color7}}'
+gradient_color_2 = '{{color8}}'
+gradient_color_3 = '{{color9}}'
+gradient_color_4 = '{{color10}}'
+gradient_color_5 = '{{color11}}'
+gradient_color_6 = '{{color12}}'
+gradient_color_7 = '{{color13}}'
+gradient_color_8 = '{{color14}}'

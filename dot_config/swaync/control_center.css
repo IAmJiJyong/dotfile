@@ -1,0 +1,232 @@
+* {
+  color: @text;
+
+  all: unset;
+  font-size: 14px;
+  font-family: "FiraCode Nerd Font";
+  transition: 20ms;
+}
+
+/* CONTROL CENTER ------------------------------------------------------------------------ */
+
+.control-center {
+  background: @background;
+  border-radius: 10px;
+  border: none;
+  box-shadow: none;
+  margin: 3px;
+  padding: 8px;
+}
+
+.control-center .widget-title {
+  font-size: 1.3em;
+  margin: 2px;
+}
+
+.control-center .widget-title button {
+  border-radius: 6px;
+  background-color: @button-background;
+  padding: 8px;
+  border: 1px solid transparent;
+}
+
+.control-center .widget-title button:hover {
+  background-color: @hovered;
+  border: 1px solid @border;
+}
+
+.control-center .widget-title button:active {
+  background-color: @button-active;
+  color: @text;
+}
+
+.control-center .notification-row .notification-background {
+  border-radius: 8px;
+  background-color: @background-alt;
+  color: @text;
+  margin-top: 14px;
+  padding-bottom: 3px;
+}
+
+.control-center .notification-row .notification-background .notification {
+  padding: 6px;
+  box-shadow: 0 2px 2px alpha(@text, 0.3);
+  border-radius: 6px;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification.critical {
+  border: 2px solid @border;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification
+  .notification-content {
+  margin: 6px;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > * {
+  min-height: 3.4em;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action {
+  background-color: @background;
+  border-radius: 8px;
+  margin: 6px;
+  border: 1px solid transparent;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action:hover {
+  background-color: @hovered;
+  border: 1px solid @border;
+  color: @background;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .notification
+  > *:last-child
+  > *
+  .notification-action:active {
+  background-color: @background;
+  color: @text;
+}
+
+.control-center .notification-row .notification-background .close-button {
+  margin: 6px;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: transparent;
+  color: @text;
+  border: 1px solid transparent;
+}
+
+.control-center .notification-row .notification-background .close-button:hover {
+  background: @hovered;
+  border: 1px solid @border;
+}
+
+.control-center
+  .notification-row
+  .notification-background
+  .close-button:active {
+  background-color: @button-active;
+  color: @text;
+}
+
+.notification {
+  background: color-mix(in srgb, @background 65%, black);
+}
+
+progressbar,
+progress,
+trough {
+  border-radius: 12px;
+}
+
+progressbar {
+  background: red;
+}
+
+.control-center-dnd {
+  margin-top: 6px;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+/* Notifications expanded-group */
+
+.notification-group {
+  margin: 24px 8px 2px 8px;
+}
+.notification-group-headers {
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: @text;
+  letter-spacing: 2px;
+}
+
+.notification-group-icon {
+  color: @text;
+}
+
+.notification-group-collapse-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.notification-group-collapse-button:hover {
+  background: alpha(@text, 0.2);
+  border-radius: 6px;
+  border: 1px solid @text;
+}
+
+.notification-group-close-all-button {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.notification-group-close-all-button:hover {
+  background: alpha(@text, 0.2);
+  border-radius: 6px;
+  border: 1px solid @text;
+}
+
+/* WIDGETS --------------------------------------------------------------------------- */
+
+/* Do not disturb */
+.widget-dnd {
+  margin: 0px;
+  font-size: 1.1rem;
+}
+
+.widget-dnd > switch {
+  font-size: initial;
+  border-radius: 5px;
+  background: @button-background;
+  border: 1px solid @border;
+  box-shadow: none;
+  color: @text;
+}
+
+.widget-dnd > switch:checked {
+  background: @button-active;
+  color: @text;
+}
+
+.widget-dnd > switch slider {
+  background: @background;
+  border-radius: 5px;
+  border: 1px solid @text;
+}
+
+/* Avoid anoying backgroud */
+.blank-window {
+  background: transparent;
+}

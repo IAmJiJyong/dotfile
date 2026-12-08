@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+# ============================================================
+# Configuration
+# ============================================================
+
+wallpaper_dir="$HOME/Pictures/Wallpapers"
+rofi_link="$HOME/.config/niri/.current_wallpaper"
+rofi_config="$HOME/.config/rofi/config-wallpaper.rasi"
+
+# ============================================================
+# Load Wallpapers
+# ============================================================
+
+mapfile -d '' -t PICS < <(
+  fd . "$wallpaper_dir" \
+    -i -0 -a \
+    -e jpg -e jpeg -e png -e gif \
+    -e bmp -e tiff -e webp \
+    -e svg -e heic
+)
+
+if ((${#PICS[@]} == 0)); then
+  echo "No wallpapers found" >&2
+  exit 1
+fi
+
+# ============================================================
+# Sort Wallpapers
+# ============================================================
+
+mapfile -d '' -t PICS < <(
+  printf '%s\0' "${PICS[@]}" | LC_ALL=C sort -z
+)
+
+# ============================================================
+# Rofi Menu
+# ============================================================
+
+menu() {
+  local pic_path pic_name display_name
+
+  for pic_path in "${PICS[@]}"; do
+    pic_name="${pic_path##*/}"
+    display_name="${pic_name%.*}"
+
+    if [[ "${pic_name,,}" == *.gif ]]; then
+      printf '%s\n' "$pic_name"
+    else
+      printf '%s\x00icon\x1f%s\n' \
+        "$display_name" "$pic_path"
+    fi
+  done
+}
+
+# ============================================================
+# Select Wallpaper
+# ============================================================
+
+main() {
+  local index selected
+
+  # Rofi returns the selected row index (0-based).
+  if ! index=$(
+    menu | rofi \
+      -i \
+      -dmenu \
+      -format i \
+      -config "$rofi_config"
+  ); then
+    exit 0
+  fi
+
+  # Validate index.
+  if [[ ! "$index" =~ ^[0-9]+$ ]]; then
+    exit 0
+  fi
+
+  if ((10#$index >= ${#PICS[@]})); then
+    echo "Invalid selection" >&2
+    exit 1
+  fi
+
+  selected="${PICS[10#$index]}"
+
+  # ==========================================================
+  # Apply Wallpaper
+  # ==========================================================
+
+  awww img "$selected" --transition-type any
+
+  wallust run -s "$selected"
+
+  # Update current wallpaper symlink.
+  ln -sfnT -- "$selected" "$rofi_link"
+
+  # Notification.
+  notify-send \
+    -i "$selected" \
+    "Wallpaper" \
+    "Change Wallpaper"
+}
+
+main

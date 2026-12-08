@@ -1,0 +1,107 @@
+icon_theme = "WhiteSur-light"
+position = "top"
+height = 20
+
+[[start]]
+type           = "music"
+icon-size      = 16
+on_click_right = "playerctld shift"
+
+[start.marquee]
+enable     = true
+max_length = 13
+
+[[start]]
+transition_type = "slide_end"
+transition_duration = 750
+name="cava"
+type = "script"
+mode = "watch"
+cmd = "/home/iamjijyong/.config/ironbar/scripts/cava"
+
+[[start]]
+type = "cairo"
+name = "mpv-subtitle"
+path = "~/.config/ironbar/scripts/mpv-subtitle.lua"
+frequency = 16
+width = 120
+height = 24
+# type = "script"
+# name = "mpv-subtitle"
+# cmd = "python3 ~/.config/ironbar/scripts/mpv-subtitle.py"
+# mode = "watch"
+
+[start.marquee]
+enable = true
+max_length = 24
+scroll_speed = 1.0
+pause_duration = 800
+separator = "　　"
+on_hover = "pause"
+
+[[center]]
+type = "workspaces"
+sort = "added"
+
+[center.name_map]
+browser  = " "
+discord  = " "
+terminal = " "
+game     = " "
+file     = " "
+video    = " "
+active   = "󰊠 "
+1        = ""
+2        = ""
+3        = ""
+4        = ""
+5        = ""
+6        = ""
+7        = ""
+8        = ""
+9        = ""
+
+[[end]]
+type      = "tray"
+icon-size = 16
+
+[[end]]
+type         =  "keyboard"
+show_scroll  =  false
+
+[end.icons]
+caps_on = "󰪛 "
+
+[[end]]
+type   = "battery"
+format = "{percentage}%"
+
+
+[[end]]
+type       = "volume"
+max_volume = 100
+truncate   = "middle"
+sink_slider_orientation = "vertical"
+
+[end.icons]
+volume_high   = "󰕾"
+volume_medium = "󰖀"
+volume_low    = "󰕿"
+muted         = "󰝟"
+
+[[end]]
+type         = "clock"
+format       = " %H:%M"
+format_popup = "<span size=\"25pt\">%H:%M:%S</span>"
+
+[[end]]
+type = "notifications"
+show_count = false
+
+[end.icons]
+closed_none = "󰍥 "
+closed_some = "󱥂 "
+closed_dnd  = "󱙎 "
+open_none   = "󰍡 "
+open_some   = "󱥁 "
+open_dnd    = "󱙍 "

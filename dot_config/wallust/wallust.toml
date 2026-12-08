@@ -1,0 +1,23 @@
+backend = "fastresize"
+color_space = "lch"
+palette = "dark16"
+threshold = 10
+fallback_generator = "complementary"
+
+[templates]
+# NOTE: prefer '' over "" for paths, avoids escaping.
+# template: A RELATIVE path that points to `~/.config/wallust/template` (depends on platform)
+# target: ABSOLUTE path in which to place a file with generated templated values.
+# ¡ If either one is a directory, then both SHOULD be one. !
+# zathura = { template = 'zathura', target = '~/.config/zathura/zathurarc' }
+
+# waybar   = { template = 'color-waybar.css',   target = '~/.config/waybar/wallust.css' }
+ghostty  = { template = 'color-ghossty.conf', target = '~/.config/ghostty/themes/wallust.conf' }
+ironbar  = { template = 'color-ironbar.css',  target = '~/.config/ironbar/style.css'           }
+# neopywal = { template = 'color-neopywal.vim', target = '~/.cache/wallust/colors_neopywal.vim'  }
+# fuzzel   = { template = 'color-fuzzel.ini',   target = '~/.config/fuzzel/themes/wallust.ini'   }
+rofi     = { template = 'color-rofi.rasi',    target = '~/.config/rofi/colors.rasi'            }
+cava     = { template = 'color-cava',         target = '~/.config/cava/config'                 }
+niri     = { template = 'color-niri.kdl',     target = '~/.config/niri/color.kdl'              }
+swaync   = { template = 'color-swaync.css',   target = '~/.config/swaync/color-wallust.css'    }
+btop     = { template = 'color-btop.theme',   target = '~/.config/btop/themes/color-wallust.theme'}

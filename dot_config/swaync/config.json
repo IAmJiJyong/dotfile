@@ -1,0 +1,27 @@
+{
+  "$schema": "/etc/xdg/swaync/configSchema.json",
+  "positionX": "right",
+  "positionY": "top",
+  "notification-body-image-height": 130,
+  "notification-body-image-width": 200,
+  "notification-window-width": 350,
+  "notification-icon-size": 96,
+  "control-center-width": 400,
+  "image-visibility": "always",
+  "timeout": 3,
+  "widgets": [
+    "title",
+    "dnd",
+    "notifications"
+  ],
+  "widget-config": {
+    "title": {
+      "text": "通知",
+      "clear-all-button": true,
+      "button-text": "清除"
+    },
+    "dnd": {
+      "text": "Do Not Disturb"
+    }
+  }
+}

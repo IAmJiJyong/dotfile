@@ -1,0 +1,288 @@
+@define-color foreground {{foreground}};
+@define-color background {{background}};
+@define-color cursor     {{cursor}};
+
+@define-color color0     {{color0}};
+@define-color color1     {{color1}};
+@define-color color2     {{color2}};
+@define-color color3     {{color3}};
+@define-color color4     {{color4}};
+@define-color color5     {{color5}};
+@define-color color6     {{color6}};
+@define-color color7     {{color7}};
+@define-color color8     {{color8}};
+@define-color color9     {{color9}};
+@define-color color10    {{color10}};
+@define-color color11    {{color11}};
+@define-color color12    {{color12}};
+@define-color color13    {{color13}};
+@define-color color14    {{color14}};
+@define-color color15    {{color15}};
+
+@keyframes gradient-move {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 50% 0%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    75% {
+        background-position: 50% 100%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+*{
+  border: none;
+  font-family: FiraCode Nerd Font;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+button {
+  background: none;
+  border:none;
+  box-shadow:none;
+}
+
+.background {
+  background: none;
+}
+
+.keyboard,
+.music,
+#cava,
+#mpv-subtitle,
+.workspaces,
+.tray,
+.battery,
+.volume,
+.clock,
+.notifications
+{
+  color: @background;
+  margin: 0.25em;
+  padding: 0 1em;
+  border-radius: 1em;
+
+  box-shadow:
+    0 3px 3px rgba(46, 52, 64, 0.4);
+
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+}
+
+.music {
+  background-image: linear-gradient(
+    45deg,
+    rgba({{ color15 | rgb }}, 0.95),
+    rgba({{ color11 | rgb }}, 0.95),
+    rgba({{ color8 | rgb }}, 0.95)
+  );
+  animation: gradient-move 5s linear infinite;
+}
+
+#cava {
+  background-image: linear-gradient(
+    45deg,
+    rgba({{ color12 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color11 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color10 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+#mpv-subtitle {
+  background-image: linear-gradient(
+    45deg,
+    rgba({{ color7 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color6 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color5 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+
+.workspaces {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color9 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color8 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color7 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.workspaces .item + * {
+  margin: 0 0.5em;
+}
+
+.workspaces .item{
+  border: none;
+  box-shadow: none;
+  color: {{ color9 | complementary | lighten(0.75) }};
+  background:transparent;
+}
+
+.workspaces .item.focused {
+  color: {{ color9 | complementary | darken(0.5) }};
+}
+
+.tray {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color6 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color5 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color4 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+
+.keyboard {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color8 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color4 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color6 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.tray > * {
+  border:none;
+  box-shadow: none;
+  background: transparent;
+  color: @background;
+}
+
+.battery {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color3 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color2 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color1 | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.volume {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color15 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color12 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color6  | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.volume {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color15 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color12 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color6  | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.clock {
+  background-image: linear-gradient(
+    90deg,
+    rgba({{ color13 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color9 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color5  | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.notifications {
+  padding: 0px 0.35em;
+  background-image: linear-gradient(
+    135deg,
+    rgba({{ color11 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color7 | lighten(0.3) | rgb }}, 0.95),
+    rgba({{ color3  | lighten(0.3) | rgb }}, 0.95)
+  );
+}
+
+.notifications:hover,
+.clock:hover,
+.volume:hover,
+.battery:hover,
+.tray:hover,
+#cava:hover,
+#mpv-subtitle:hover,
+.music:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 4px 4px rgba(0, 0, 0, 0.35);
+  animation: gradient-move 5s linear infinite;
+}
+
+popover contents,
+popover arrow
+{
+  background-color: rgba({{ background | lighten(0.2) | rgb }}, 0.75);
+  color: @foreground;
+  border:none;
+}
+
+.popup {
+  border: none;
+  padding: 20px 20px 20px 20px;
+  border-radius: 5px;
+  color: @foreground;
+}
+
+.popup
+.popup-volume {
+  padding: 20px 20px 20px 20px;
+  border: none;
+  border-radius: 5px;
+  color: @foreground;
+  background-color: rgba(26, 27, 38, 0.8);
+}
+
+popover contents button {
+  background: @color5;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  color: @foreground;
+}
+
+.popup button,
+.calendar button {
+  background-color: @color3;
+  color: @foreground;
+}
+
+.calendar {
+  background: transparent;
+  color: @foreground;
+}
+
+.calendar .today {
+  border-radius: 3px;
+  background-color: {{ cursor | darken(0.3) }};
+}
+
+.calendar .other-month{
+  color: alpha(@foreground, 0.3);
+}
+
+.calendar .day-name {
+  background-color: @color4;
+  margin: 3px 0;
+  padding: 2px 0;
+}
+
+.popup slider {
+  background-color: @cursor;
+  border-radius: 50%;
+}
+
+.popup highlight {
+  background: linear-gradient(45deg, @color3 0%, @color4 50%, @color5 100%);
+}

@@ -1,0 +1,7 @@
+layout {
+    focus-ring {
+        active-gradient from="#EF878E" to="#7DBB77" angle=45
+        inactive-gradient from="#4E5452" to="#B3656A" angle=45
+    }
+}
+

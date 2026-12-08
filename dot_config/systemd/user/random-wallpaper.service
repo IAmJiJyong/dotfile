@@ -1,0 +1,7 @@
+[Unit]
+Description=Change wallpaper randomly
+After=niri.service swww.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.config/niri/scripts/random_wallpaper.sh

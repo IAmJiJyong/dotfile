@@ -1,0 +1,6 @@
+[Unit]
+Description=Download Bing Daily Wallpaper
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/bing-wallpaper

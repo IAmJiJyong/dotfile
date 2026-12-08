@@ -1,0 +1,27 @@
+{{ if ne .wm "niri" -}}
+.config/gowall
+.config/gowall/**
+.config/ironbar
+.config/ironbar/**
+.config/niri
+.config/niri/**
+.config/rofi
+.config/rofi/**
+.config/swaync
+.config/swaync/**
+.config/wallust
+.config/wallust/**
+
+.config/systemd/user/bing-wallpaper.service
+.config/systemd/user/bing-wallpaper.timer
+.config/systemd/user/random-wallpaper.service
+.config/systemd/user/random-wallpaper.timer
+.config/systemd/user/reload-swaync.path
+.config/systemd/user/reload-swaync.service
+{{ end -}}
+
+
+{{ if ne .chezmoi.os "linux" -}}
+.config/systemd/user
+.config/systemd/user/**
+{{ end -}}

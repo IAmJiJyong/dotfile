@@ -1,0 +1,9 @@
+@define-color text #FDF5DA;
+@define-color background rgba(110,149,161, 0.75);
+@define-color background-alt #150000;
+@define-color cursor #DAC1E2;
+@define-color hovered #E8B07D;
+@define-color button-background #759885;
+@define-color button-active #A9716B;
+@define-color border #63A3B8;
+@define-color urgent #F3E8C2;

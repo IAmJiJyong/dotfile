@@ -1,0 +1,288 @@
+@define-color foreground #FDF5DA;
+@define-color background #150000;
+@define-color cursor     #DAC1E2;
+
+@define-color color0     #150000;
+@define-color color1     #4A7A8A;
+@define-color color2     #8A6AB0;
+@define-color color3     #A9716B;
+@define-color color4     #AE845E;
+@define-color color5     #759885;
+@define-color color6     #BAA970;
+@define-color color7     #F3E8C2;
+@define-color color8     #AAA287;
+@define-color color9     #63A3B8;
+@define-color color10    #B88DEB;
+@define-color color11    #E1978F;
+@define-color color12    #E8B07D;
+@define-color color13    #9CCBB1;
+@define-color color14    #F8E195;
+@define-color color15    #F3E8C2;
+
+@keyframes gradient-move {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 50% 0%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    75% {
+        background-position: 50% 100%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+*{
+  border: none;
+  font-family: FiraCode Nerd Font;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+button {
+  background: none;
+  border:none;
+  box-shadow:none;
+}
+
+.background {
+  background: none;
+}
+
+.keyboard,
+.music,
+#cava,
+#mpv-subtitle,
+.workspaces,
+.tray,
+.battery,
+.volume,
+.clock,
+.notifications
+{
+  color: @background;
+  margin: 0.25em;
+  padding: 0 1em;
+  border-radius: 1em;
+
+  box-shadow:
+    0 3px 3px rgba(46, 52, 64, 0.4);
+
+  transition:
+    box-shadow 220ms ease,
+    transform 220ms ease;
+
+  background-size: 300% 300%;
+  background-position: 0% 50%;
+}
+
+.music {
+  background-image: linear-gradient(
+    45deg,
+    rgba(243,232,194, 0.95),
+    rgba(225,151,143, 0.95),
+    rgba(170,162,135, 0.95)
+  );
+  animation: gradient-move 5s linear infinite;
+}
+
+#cava {
+  background-image: linear-gradient(
+    45deg,
+    rgba(239,200,164, 0.95),
+    rgba(234,182,177, 0.95),
+    rgba(205,175,241, 0.95)
+  );
+}
+
+#mpv-subtitle {
+  background-image: linear-gradient(
+    45deg,
+    rgba(247,239,212, 0.95),
+    rgba(207,195,155, 0.95),
+    rgba(158,183,170, 0.95)
+  );
+}
+
+
+.workspaces {
+  background-image: linear-gradient(
+    90deg,
+    rgba(146,191,205, 0.95),
+    rgba(196,190,171, 0.95),
+    rgba(247,239,212, 0.95)
+  );
+}
+
+.workspaces .item + * {
+  margin: 0 0.5em;
+}
+
+.workspaces .item{
+  border: none;
+  box-shadow: none;
+  color: #EDDDD8;
+  background:transparent;
+}
+
+.workspaces .item.focused {
+  color: #5C3C32;
+}
+
+.tray {
+  background-image: linear-gradient(
+    90deg,
+    rgba(207,195,155, 0.95),
+    rgba(158,183,170, 0.95),
+    rgba(198,169,142, 0.95)
+  );
+}
+
+
+.keyboard {
+  background-image: linear-gradient(
+    90deg,
+    rgba(196,190,171, 0.95),
+    rgba(198,169,142, 0.95),
+    rgba(207,195,155, 0.95)
+  );
+}
+
+.tray > * {
+  border:none;
+  box-shadow: none;
+  background: transparent;
+  color: @background;
+}
+
+.battery {
+  background-image: linear-gradient(
+    90deg,
+    rgba(195,156,151, 0.95),
+    rgba(173,151,200, 0.95),
+    rgba(128,162,173, 0.95)
+  );
+}
+
+.volume {
+  background-image: linear-gradient(
+    90deg,
+    rgba(247,239,212, 0.95),
+    rgba(239,200,164, 0.95),
+    rgba(207,195,155, 0.95)
+  );
+}
+
+.volume {
+  background-image: linear-gradient(
+    90deg,
+    rgba(247,239,212, 0.95),
+    rgba(239,200,164, 0.95),
+    rgba(207,195,155, 0.95)
+  );
+}
+
+.clock {
+  background-image: linear-gradient(
+    90deg,
+    rgba(186,219,200, 0.95),
+    rgba(146,191,205, 0.95),
+    rgba(158,183,170, 0.95)
+  );
+}
+
+.notifications {
+  padding: 0px 0.35em;
+  background-image: linear-gradient(
+    135deg,
+    rgba(234,182,177, 0.95),
+    rgba(247,239,212, 0.95),
+    rgba(195,156,151, 0.95)
+  );
+}
+
+.notifications:hover,
+.clock:hover,
+.volume:hover,
+.battery:hover,
+.tray:hover,
+#cava:hover,
+#mpv-subtitle:hover,
+.music:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 4px 4px rgba(0, 0, 0, 0.35);
+  animation: gradient-move 5s linear infinite;
+}
+
+popover contents,
+popover arrow
+{
+  background-color: rgba(68,51,51, 0.75);
+  color: @foreground;
+  border:none;
+}
+
+.popup {
+  border: none;
+  padding: 20px 20px 20px 20px;
+  border-radius: 5px;
+  color: @foreground;
+}
+
+.popup
+.popup-volume {
+  padding: 20px 20px 20px 20px;
+  border: none;
+  border-radius: 5px;
+  color: @foreground;
+  background-color: rgba(26, 27, 38, 0.8);
+}
+
+popover contents button {
+  background: @color5;
+  padding-left: 0.5em;
+  padding-right: 0.5em;
+  color: @foreground;
+}
+
+.popup button,
+.calendar button {
+  background-color: @color3;
+  color: @foreground;
+}
+
+.calendar {
+  background: transparent;
+  color: @foreground;
+}
+
+.calendar .today {
+  border-radius: 3px;
+  background-color: #99879E;
+}
+
+.calendar .other-month{
+  color: alpha(@foreground, 0.3);
+}
+
+.calendar .day-name {
+  background-color: @color4;
+  margin: 3px 0;
+  padding: 2px 0;
+}
+
+.popup slider {
+  background-color: @cursor;
+  border-radius: 50%;
+}
+
+.popup highlight {
+  background: linear-gradient(45deg, @color3 0%, @color4 50%, @color5 100%);
+}
